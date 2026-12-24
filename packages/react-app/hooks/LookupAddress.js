@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { getAddress, isAddress } from "@ethersproject/address";
+import { resolveName, reverseResolve } from "../helpers/ens";
 
 // resolved if(name){} to not save "" into cache
 
@@ -22,9 +23,9 @@ const lookupAddress = async (provider, address) => {
     try {
       // Accuracy of reverse resolution is not enforced.
       // We then manually ensure that the reported ens name resolves to address
-      const reportedName = await provider.lookupAddress(address);
+      const reportedName = await reverseResolve(provider, address);
 
-      const resolvedAddress = await provider.resolveName(reportedName);
+      const resolvedAddress = await resolveName(provider, reportedName);
 
       if (getAddress(address) === getAddress(resolvedAddress)) {
         return reportedName;

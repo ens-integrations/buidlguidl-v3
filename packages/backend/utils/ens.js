@@ -1,13 +1,16 @@
-const ethers = require("ethers");
 const { getAddress } = require("@ethersproject/address");
+const { createPublicClient, http } = require("viem");
+const { mainnet } = require("viem/chains");
+const { normalize } = require("viem/ens");
 
-const provider = new ethers.providers.StaticJsonRpcProvider(process.env.RPC_URL);
+// ethers v5 reads the ENS registry and resolvers directly. viem uses the ENS Universal Resolver, needed for ENSv2.
+const client = createPublicClient({ chain: mainnet, transport: http(process.env.RPC_URL) });
 
 // Return the ENS for a given address or the empty string if not found.
 const getEnsFromAddress = async address => {
   try {
-    const reportedEns = await provider.lookupAddress(address);
-    const resolvedAddress = await provider.resolveName(reportedEns);
+    const reportedEns = await client.getEnsName({ address });
+    const resolvedAddress = await client.getEnsAddress({ name: normalize(reportedEns) });
 
     if (getAddress(address) === getAddress(resolvedAddress)) {
       return reportedEns;

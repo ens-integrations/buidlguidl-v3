@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { AddressZero } from "@ethersproject/constants";
+import { resolveName } from "../helpers/ens";
 
 /*
   ~ What it does? ~
@@ -21,7 +22,7 @@ const useResolveName = (provider, ensName) => {
 
   useEffect(() => {
     if (provider) {
-      provider.resolveName(ensName).then((resolvedAddress) => setAddress(resolvedAddress));
+      resolveName(provider, ensName).then((resolvedAddress) => setAddress(resolvedAddress));
     }
   }, [provider, ensName]);
 

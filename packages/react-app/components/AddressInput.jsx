@@ -5,6 +5,7 @@ import { CameraOutlined, QrcodeOutlined } from "@ant-design/icons";
 import dynamic from "next/dynamic";
 
 import { useLookupAddress } from "../hooks";
+import { resolveName } from "../helpers/ens";
 import Blockie from "./Blockie";
 
 const QrReader = dynamic(() => import("react-qr-reader"), { ssr: false });
@@ -51,7 +52,7 @@ export default function AddressInput(props) {
         let address = newValue;
         if (isENS(address)) {
           try {
-            const possibleAddress = await ensProvider.resolveName(address);
+            const possibleAddress = await resolveName(ensProvider, address);
             if (possibleAddress) {
               address = possibleAddress;
             }
