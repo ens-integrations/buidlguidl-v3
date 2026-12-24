@@ -1,8 +1,8 @@
 import React, { useContext } from "react";
 import NextLink from "next/link";
-import { useLookupAddress } from "eth-hooks";
 import { Heading, Box, Image, HStack, VStack, Flex, Text, Link, useDisclosure, Stack } from "@chakra-ui/react";
 import QRPunkBlockie from "./QrPunkBlockie";
+import { useLookupAddress } from "../hooks";
 import useCustomColorModes from "../hooks/useCustomColorModes";
 import { ellipsizedAddress } from "../helpers/strings";
 import BlockchainProvidersContext from "../contexts/blockchainProvidersContext";
